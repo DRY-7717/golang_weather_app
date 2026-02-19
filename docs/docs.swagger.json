@@ -1,0 +1,305 @@
+{
+  "info": {
+    "title": "API Weather App",
+    "description": "",
+    "version": "1.0.0"
+  },
+  "tags": [],
+  "paths": {
+    "/current-weather": {
+      "get": {
+        "summary": "Get Current Weather",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "city",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "type": "string",
+            "x-example": "Jakarta"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {},
+            "examples": {
+              "application/json": {
+                "message": "Get current weather successfully",
+                "status": true,
+                "data": {
+                  "id": 24,
+                  "city": "Jakarta",
+                  "temprature": 26,
+                  "weather_desc": "Temperature at 2026-02-19T22:00",
+                  "collected_at": "19 Feb 2026 22:27:30"
+                }
+              }
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "boolean"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "city": {
+                      "type": "string"
+                    },
+                    "temprature": {
+                      "type": "integer"
+                    },
+                    "weather_desc": {
+                      "type": "string"
+                    },
+                    "collected_at": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "city",
+                    "temprature",
+                    "weather_desc",
+                    "collected_at"
+                  ]
+                }
+              },
+              "required": [
+                "message",
+                "status",
+                "data"
+              ]
+            }
+          },
+          "404": {
+            "description": "",
+            "headers": {},
+            "examples": {
+              "application/json": {
+                "message": "record not found",
+                "status": false
+              }
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "message",
+                "status"
+              ]
+            }
+          }
+        },
+        "security": [],
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/history-weather": {
+      "get": {
+        "summary": "Get History Weather",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "city",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "type": "string",
+            "x-example": "Jakarta"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {},
+            "examples": {
+              "application/json": {
+                "message": "Fetch all weather successfully",
+                "status": true,
+                "data": [
+                  {
+                    "id": 27,
+                    "city": "Jakarta",
+                    "temprature": 26,
+                    "weather_desc": "Temperature at 2026-02-19T22:00",
+                    "collected_at": "19 Feb 2026 22:41:02"
+                  }
+                ],
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10,
+                  "total": 4,
+                  "total_pages": 1,
+                  "has_next": false,
+                  "has_prev": false
+                }
+              }
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "boolean"
+                },
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "city": {
+                        "type": "string"
+                      },
+                      "temprature": {
+                        "type": "integer"
+                      },
+                      "weather_desc": {
+                        "type": "string"
+                      },
+                      "collected_at": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "city",
+                      "temprature",
+                      "weather_desc",
+                      "collected_at"
+                    ]
+                  }
+                },
+                "pagination": {
+                  "type": "object",
+                  "properties": {
+                    "page": {
+                      "type": "integer"
+                    },
+                    "page_size": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "total_pages": {
+                      "type": "integer"
+                    },
+                    "has_next": {
+                      "type": "boolean"
+                    },
+                    "has_prev": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "page",
+                    "page_size",
+                    "total",
+                    "total_pages",
+                    "has_next",
+                    "has_prev"
+                  ]
+                }
+              },
+              "required": [
+                "message",
+                "status",
+                "data",
+                "pagination"
+              ]
+            }
+          }
+        },
+        "security": [],
+        "produces": [
+          "application/json"
+        ]
+      }
+    }
+  },
+  "security": [],
+  "swagger": "2.0",
+  "host": "127.0.0.1:8001",
+  "schemes": [
+    "http"
+  ],
+  "basePath": "/api",
+  "definitions": {},
+  "securityDefinitions": {},
+  "x-components": {
+    "responses": {
+      "Record not found": {
+        "description": "",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "Invalid input": {
+        "description": "",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
